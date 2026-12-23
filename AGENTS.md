@@ -1,6 +1,6 @@
 # Sapu agent guide
 
-Sapu is a SwiftUI Mac app (`app/`) on top of an upstream cleanup engine (`engine/`).
+Sapu is a Rust app (`crates/`, GPUI) on top of an upstream cleanup engine (`engine/`). macOS first, then Windows and Linux: read `docs/cross-platform.md` before touching anything platform-specific.
 
 ## Rules
 
@@ -9,13 +9,18 @@ Sapu is a SwiftUI Mac app (`app/`) on top of an upstream cleanup engine (`engine
 - Never use the name "Mole" or its logo for Sapu's branding, UI copy or marketing. Credit it as the upstream engine only (README, About window).
 - The whole repo is GPL-3.0. Keep `LICENSE` and the upstream credit intact.
 - Destructive actions in the UI must show a preview and require explicit confirmation. Prefer the Trash over permanent deletion.
-- Run the engine through `Engine` (`app/Sapu/Engine/Engine.swift`). It runs non-interactively with `NO_COLOR=1`, so the engine never prompts; anything needing sudo is skipped.
+- Run the engine only through `sapu_core::Engine`. It has no terminal or input, so it never prompts; anything needing administrator rights is skipped.
+- Differences between operating systems belong in `crates/sapu-core/src/os.rs` as data on `Os`, not behind `cfg` in the interface.
+- An unknown line in a preview counts as "would be cleaned". When the engine is updated, compare its wording with the tests in `report.rs`.
+- Tests must use a stand-in engine and a stand-in trash, never the real ones.
+- `gpui-kit` is pinned to an exact version. Upgrade it in a change of its own.
 
 ## Build
 
 ```bash
-cd app && xcodegen generate
-xcodebuild -project Sapu.xcodeproj -scheme Sapu -configuration Debug -derivedDataPath ../build build
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+scripts/bundle-macos.sh --debug && open build/Sapu.app
 ```
 
-Swift 6 language mode with main-actor default isolation. Tooling: Xcode, XcodeGen, Go.
+`rust-toolchain.toml` selects the Rust version through rustup; Homebrew's Rust ignores it and has no Intel target. Also needed: Go, for the engine's helpers.

@@ -1,0 +1,4 @@
+# Set here and not in the bundle script: a value that differs between commands makes Cargo rebuild
+# every dependency each time.
+[env]
+MACOSX_DEPLOYMENT_TARGET = "14.0"
