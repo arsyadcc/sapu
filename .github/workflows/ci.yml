@@ -38,10 +38,7 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
-
-  intel-mac:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: rustup toolchain install
-      - run: cargo check --workspace --locked --target x86_64-apple-darwin
+      # Part of the macOS job because a second macOS runner is often not available.
+      - name: Check the Intel Mac build
+        if: runner.os == 'macOS'
+        run: cargo check --workspace --locked --target x86_64-apple-darwin
