@@ -1,0 +1,6 @@
+[toolchain]
+# GPUI follows the latest stable Rust and needs at least 1.100.
+channel = "1.100.0"
+profile = "minimal"
+components = ["clippy", "rustfmt"]
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin"]

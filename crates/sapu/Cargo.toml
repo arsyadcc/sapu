@@ -1,0 +1,16 @@
+[package]
+name = "sapu"
+description = "A free, open-source system cleaner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+sapu-core.workspace = true
+async-channel.workspace = true
+gpui-kit.workspace = true
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }
